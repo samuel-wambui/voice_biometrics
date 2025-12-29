@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: voiceBio
+      POSTGRES_USER: samuel
+      POSTGRES_PASSWORD: Samuel@1999
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  voice-api:
+    build: .
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

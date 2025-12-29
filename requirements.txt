@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+torch
+torchaudio
+speechbrain
+numpy
+cryptography
+python-multipart
+gunicorn
